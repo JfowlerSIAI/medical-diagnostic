@@ -1,0 +1,21 @@
+# Patient-specific data (never commit)
+context/*.md
+!context/medical-history.example.md
+
+# Workflow outputs (contain patient-specific medical data)
+outputs/runs/*
+!outputs/runs/.gitkeep
+outputs/finals/*
+!outputs/finals/.gitkeep
+outputs/run-log.jsonl
+
+# OS and editor
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
