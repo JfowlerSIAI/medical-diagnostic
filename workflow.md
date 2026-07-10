@@ -3,7 +3,7 @@ name: medical-diagnostic
 description: Iterative multi-model medical diagnostic and treatment protocol for any condition
 schedule: null
 human_in_loop: when_needed
-default_codex_models: [gpt-5.3-codex, gpt-5.4]
+default_codex_models: [gpt-5.6-sol, gpt-5.4]
 default_gemini_model: gemini-3.1-pro-preview
 ---
 
@@ -48,7 +48,7 @@ This is NOT a formal workflow step — it's an orchestrator pre-check. Once suff
 - output: step-1/
 - human_in_loop: false
 
-The orchestrator fills `reference/diagnostic-prompt-template.md` with the patient's clinical details (from the intake and `context/medical-history.md` if it exists), leaving the `{{ADDITIONAL_PATIENT_ANSWERS}}` section empty for this first round. The filled template is sent identically to all three models (gpt-5.3-codex, gpt-5.4, gemini-3.1-pro-preview).
+The orchestrator fills `reference/diagnostic-prompt-template.md` with the patient's clinical details (from the intake and `context/medical-history.md` if it exists), leaving the `{{ADDITIONAL_PATIENT_ANSWERS}}` section empty for this first round. The filled template is sent identically to all three models (gpt-5.6-sol, gpt-5.4, gemini-3.1-pro-preview).
 
 ### Step 2: Convergence Analysis & Discriminating Questions
 - agent: claude
@@ -144,10 +144,10 @@ Regardless of type, all protocols must include:
 Synthesize the validated diagnostic outputs from {step-3} (all three model responses) and the protocol outputs from {step-4} (all three model responses) into one unified, actionable document. Also use the patient's own answers from {step-2} for personalization context and memory update proposals.
 
 You have 6 model outputs plus patient answers to work with:
-- Step 3 gpt-5.3-codex diagnostic
+- Step 3 gpt-5.6-sol diagnostic
 - Step 3 gpt-5.4 diagnostic
 - Step 3 gemini-3.1-pro diagnostic
-- Step 4 gpt-5.3-codex protocol
+- Step 4 gpt-5.6-sol protocol
 - Step 4 gpt-5.4 protocol
 - Step 4 gemini-3.1-pro protocol
 

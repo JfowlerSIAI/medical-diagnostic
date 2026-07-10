@@ -9,7 +9,7 @@ A prompt architecture that turns Claude Code into a medical diagnostic pipeline.
 **Key design decisions:**
 - **Two-round iterative diagnosis**: Initial differential, then discriminating questions to the patient, then a fresh independent analysis incorporating the answers
 - **Anti-anchoring**: Round 2 models never see Round 1 conclusions. Independent convergence is the validation signal.
-- **Tri-model convergence**: Same prompt to gpt-5.3-codex + gpt-5.4 + gemini-3.1-pro-preview. Agreement across different model architectures (especially cross-provider) is a much stronger signal than any single model's confidence.
+- **Tri-model convergence**: Same prompt to gpt-5.6-sol + gpt-5.4 + gemini-3.1-pro-preview. Agreement across different model architectures (especially cross-provider) is a much stronger signal than any single model's confidence.
 - **Human-in-the-loop**: The workflow pauses after Round 1 to ask the patient discriminating questions. Patient answers become new clinical data for Round 2.
 - **Condition-adaptive output**: The final guide's structure matches the condition type — rehab program, medication framework, monitoring protocol, lifestyle plan, or referral pathway.
 
@@ -132,7 +132,7 @@ Each run creates a timestamped directory under `outputs/runs/`:
 outputs/runs/YYYYMMDD_HHMMSS_condition-name/
 ├── manifest.json                      # Execution manifest (steps, status, timing)
 ├── step-1/                            # Tri-model initial diagnostics
-│   ├── response-5.3-codex.md
+│   ├── response-5.6-sol.md
 │   ├── response-5.4.md
 │   └── response-gemini-3.1-pro.md
 ├── step-2/                            # Convergence analysis + patient Q&A
@@ -178,7 +178,7 @@ Edit `reference/diagnostic-prompt-template.md` to add fields relevant to your us
 Edit the frontmatter in `workflow.md`:
 
 ```yaml
-default_codex_models: [gpt-5.3-codex, gpt-5.4]
+default_codex_models: [gpt-5.6-sol, gpt-5.4]
 default_gemini_model: gemini-3.1-pro-preview
 ```
 

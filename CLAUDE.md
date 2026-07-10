@@ -37,7 +37,7 @@ These are NOT re-derived each run. Update them when models change or when the te
    - `{{ADDITIONAL_PATIENT_ANSWERS}}` — empty in Round 1, populated in Round 2
 3. For Round 1: leave `{{ADDITIONAL_PATIENT_ANSWERS}}` empty
 4. For Round 2: populate `{{ADDITIONAL_PATIENT_ANSWERS}}` with the patient's answers from Step 2
-5. Send the filled template identically to all three models (gpt-5.3-codex, gpt-5.4, gemini-3.1-pro-preview)
+5. Send the filled template identically to all three models (gpt-5.6-sol, gpt-5.4, gemini-3.1-pro-preview)
 
 ## Iterative Diagnostic Pattern
 This workflow uses two rounds of tri-model diagnostic analysis with human input between them:

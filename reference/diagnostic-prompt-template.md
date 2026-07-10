@@ -1,6 +1,6 @@
 # Diagnostic Prompt Template
 
-This is the reusable diagnostic prompt. The orchestrator fills in the placeholders and sends it identically to all three models (gpt-5.3-codex, gpt-5.4, gemini-3.1-pro-preview). The same filled template is reused in the validated diagnostic round (with patient answers appended).
+This is the reusable diagnostic prompt. The orchestrator fills in the placeholders and sends it identically to all three models (gpt-5.6-sol, gpt-5.4, gemini-3.1-pro-preview). The same filled template is reused in the validated diagnostic round (with patient answers appended).
 
 ---
 
